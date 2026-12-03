@@ -38,13 +38,21 @@ auto-assigned, 15-minute grid granularity.
 walls; no third-party AI cloud, no model training on patient data, encrypted
 transport, role-based access, per-action audit trails.
 
-## The site (this repo)
+## The site (this repo) — built as a closing funnel
 
 A single self-contained HTML page (~30 KB, inline CSS/JS, no framework, no
-build step). Sections: hero + 80-second tour, the fragmentation problem, the
-omnichannel AI front desk, six modules, the Widamine production proof, local-AI
-privacy, the five-step process, the offer, FAQ, and a live Cal.com booking
-section.
+build step). Funnel order — each section is a funnel stage with one takeaway:
+
+1. **Hook** — "The AI front desk that books patients while you sleep" + the 80-second tour
+2. **The profit ladder** — what the clinic profits from, ranked biggest first: DM revenue recovery (AI that books, not chats) → no-show killer (60/30/15/7d + 24h reminders) → repeat-visit engine (auto-planned cures) → cash speed (A4 invoices, collection states) → consultation depth (cartography that sells the plan) → owner's cockpit
+3. **Proof** — Widamine in production: 74 motifs / 51 bookable / 10 rooms / 15-min grid + a live screenshot of the production booking flow (`wid-booking.jpg`) + the team quote
+4. **The machine** — six modules, one database, zero re-entry
+5. **Privacy** — 100% local AI, audit trails
+6. **Risk reversal** — 48-hour free MVP, yours to keep either way + 3-step start strip
+7. **Close** — full-width Cal.com booking (nothing cut off)
+
+Logo: the real waivy.dev mark (the W that ends in a wave), inline SVG in nav
+and footer; favicon `icon-waivy.svg` (same mark in the red tile).
 
 | File | What |
 | --- | --- |
