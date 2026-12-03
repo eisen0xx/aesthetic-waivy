@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waivy | Aesthetic Clinic Management Software</title>
-<meta name="description" content="One system for aesthetic clinics: booking, patient dossiers, skin mapping, billing and a local AI receptionist. Your data never leaves the clinic. Book a free demo.">
+<meta name="description" content="Aesthetic clinic software with an AI front desk on every platform: WhatsApp, Instagram, Telegram, web. Booking, dossiers, billing. Local AI. Book a free demo.">
 <link rel="canonical" href="https://aesthetic.waivy.dev/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Waivy">
 <meta property="og:title" content="Waivy | Aesthetic Clinic Management Software">
-<meta property="og:description" content="Booking, patient dossiers, skin mapping, billing and a local AI receptionist. One system, your data inside your walls.">
+<meta property="og:description" content="An AI receptionist that answers and books on every platform your patients use. One system for the whole clinic, your data inside your walls.">
 <meta property="og:url" content="https://aesthetic.waivy.dev/">
 <meta property="og:image" content="https://aesthetic.waivy.dev/explainer-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Waivy | Aesthetic Clinic Management Software">
-<meta name="twitter:description" content="One system for aesthetic clinics. Your data inside your walls. Book a free 15-minute demo.">
+<meta name="twitter:description" content="One system for aesthetic clinics. AI front desk on every platform. Your data inside your walls. Book a free demo.">
 <meta name="twitter:image" content="https://aesthetic.waivy.dev/explainer-poster.jpg">
 <link rel="icon" type="image/svg+xml" href="icon-waivy.svg">
 <link rel="apple-touch-icon" href="icon-waivy.svg">
@@ -38,7 +38,8 @@ a{color:inherit}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-60)}
 h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:600}
 h2{font-size:clamp(1.9rem,4vw,2.7rem)}
-.sub{color:var(--ink-70);max-width:560px}
+.sub{color:var(--ink-70);max-width:580px}
+.sub b{color:var(--ink);font-weight:600}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--mono);
@@ -71,7 +72,7 @@ h2{font-size:clamp(1.9rem,4vw,2.7rem)}
 .hero{padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,72px)}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
 .hero h1{font-size:clamp(2.4rem,5.2vw,3.9rem);margin:18px 0 20px}
-.hero p{font-size:clamp(1rem,1.4vw,1.15rem);color:var(--ink-70);max-width:480px}
+.hero p{font-size:clamp(1rem,1.4vw,1.15rem);color:var(--ink-70);max-width:500px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px}
 .trust span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;
@@ -86,21 +87,42 @@ h2{font-size:clamp(1.9rem,4vw,2.7rem)}
 
 /* sections */
 section{padding:clamp(56px,8vw,104px) 0}
-.sec-head{margin-bottom:clamp(28px,4vw,48px);max-width:640px}
+.sec-head{margin-bottom:clamp(28px,4vw,48px);max-width:680px}
 .sec-head h2{margin:14px 0 16px}
 .dark{background:var(--ink);color:#fff}
 .dark .mono{color:rgba(243,243,241,.6)}
 .dark .sub{color:rgba(243,243,241,.78)}
+.dark .sub b{color:#fff}
 
-/* problem */
+/* problem + security grids */
 .pains{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair)}
 .dark .pains{background:rgba(243,243,241,.14)}
+.pains-3{grid-template-columns:repeat(3,1fr)}
 .pain{background:var(--ink);padding:26px 22px}
 .pain .mono{margin-bottom:10px;display:block;color:rgba(243,243,241,.55)}
 .pain h3{font-size:1.05rem;margin-bottom:8px;font-weight:600}
 .pain p{font-size:14px;color:rgba(243,243,241,.72)}
-@media(max-width:880px){.pains{grid-template-columns:1fr 1fr}}
+@media(max-width:880px){.pains{grid-template-columns:1fr 1fr}.pains-3{grid-template-columns:1fr}}
 @media(max-width:560px){.pains{grid-template-columns:1fr}}
+
+/* channels row */
+.chan-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(28px,4vw,44px)}
+.chan{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid rgba(243,243,241,.28);color:rgba(243,243,241,.85);
+  border-radius:999px;padding:9px 16px}
+.chan em{font-style:normal;color:#e8998f}
+
+/* flow steps (AI front desk) */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(243,243,241,.14)}
+.flow-step{background:var(--ink);padding:26px 22px;position:relative}
+.flow-step .mono{display:block;margin-bottom:12px;color:#e8998f}
+.flow-step h3{font-size:1.05rem;margin-bottom:8px;font-weight:600}
+.flow-step p{font-size:14px;color:rgba(243,243,241,.72)}
+@media(max-width:880px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+.engine-line{margin-top:clamp(24px,3vw,36px);padding-top:22px;
+  border-top:1px solid rgba(243,243,241,.14);font-size:15px;color:rgba(243,243,241,.78);max-width:720px}
+.engine-line b{color:#fff;font-weight:600}
 
 /* modules */
 .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -117,20 +139,40 @@ section{padding:clamp(56px,8vw,104px) 0}
 @media(max-width:880px){.mods{grid-template-columns:1fr 1fr}.mod-wide{grid-column:span 2;grid-template-columns:1fr}}
 @media(max-width:560px){.mods{grid-template-columns:1fr}.mod-wide{grid-column:span 1}}
 
+/* proof stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:26px}
+.stat{border-top:2px solid var(--red);padding-top:16px}
+.stat b{display:block;font-size:clamp(2.2rem,4vw,3.1rem);font-weight:600;
+  letter-spacing:-.03em;line-height:1}
+.stat b small{font-size:.55em;font-weight:600}
+.stat span{display:block;margin-top:8px;font-size:13.5px;color:var(--ink-70)}
+.quote{border-left:3px solid var(--red);padding:6px 0 6px 20px;margin:30px 0 14px;
+  font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.45;max-width:640px;font-weight:500}
+.quote-attr{font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-60)}
+@media(max-width:880px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stats{grid-template-columns:1fr}}
+
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
-.step{border-top:2px solid var(--hair-strong);padding-top:20px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:step}
+.step{border-top:2px solid var(--hair-strong);padding-top:18px}
 .step::before{counter-increment:step;content:"0" counter(step);
   font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--red)}
-.step h3{font-size:1.15rem;margin:10px 0 8px}
-.step p{font-size:14.5px;color:var(--ink-70)}
-@media(max-width:880px){.steps{grid-template-columns:1fr}}
+.step h3{font-size:1.02rem;margin:10px 0 8px}
+.step .free{font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--red);border:1px solid var(--red);
+  border-radius:3px;padding:2px 7px;display:inline-block;margin-left:8px;vertical-align:2px}
+.step p{font-size:13.5px;color:var(--ink-70)}
+.step-line{margin-top:24px;font-size:14px;color:var(--ink-70)}
+.step-line b{color:var(--ink)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
 
 /* offer */
 .offer-box{background:var(--red);color:#fff;border-radius:10px;padding:clamp(32px,5vw,56px);
   display:grid;grid-template-columns:1.2fr auto;gap:28px;align-items:center}
 .offer-box h2{margin:12px 0 14px}
-.offer-box p{color:rgba(255,255,255,.85);max-width:520px}
+.offer-box p{color:rgba(255,255,255,.9);max-width:540px}
 .offer-box .mono{color:rgba(255,255,255,.88)}
 @media(max-width:880px){.offer-box{grid-template-columns:1fr}}
 
@@ -144,13 +186,13 @@ section{padding:clamp(56px,8vw,104px) 0}
 .faq details p{padding:0 0 22px 3.4em;color:var(--ink-70);font-size:15px;max-width:640px}
 
 /* booking */
-.book-grid{display:grid;grid-template-columns:.9fr 1.4fr;gap:clamp(28px,4vw,56px);align-items:start}
+.book-head{max-width:640px;margin-bottom:clamp(24px,3vw,40px)}
 .cal-frame{border:1px solid var(--hair-strong);border-radius:10px;background:#fff;
   overflow:hidden;box-shadow:0 24px 44px -28px rgba(13,28,56,.4)}
-.cal-frame iframe{width:100%;height:640px;border:0;background:#fff}
+.cal-frame iframe{width:100%;height:900px;border:0;background:#fff}
 .book-note{margin-top:14px;font-size:14px;color:var(--ink-70)}
 .book-note a{color:var(--red)}
-@media(max-width:880px){.book-grid{grid-template-columns:1fr}.cal-frame iframe{height:560px}}
+@media(max-width:880px){.cal-frame iframe{height:700px}}
 
 /* footer */
 footer{background:var(--ink);color:rgba(243,243,241,.75);padding:44px 0}
@@ -192,8 +234,9 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
 <path d="M8 21c2.5-4 6-4 8 0s5.5 4 8 0" stroke="#f3f3f1" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".55"/>
 </svg>waivy</a>
     <div class="nav-links">
+      <a href="#frontdesk">AI front desk</a>
       <a href="#modules">Modules</a>
-      <a href="#security">Security</a>
+      <a href="#proof">Proof</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -206,16 +249,17 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
     <div>
       <p class="mono">Aesthetic clinics · one system</p>
       <h1>The operating system for aesthetic clinics</h1>
-      <p>Online booking, patient dossiers, skin mapping, billing and a local AI
-      receptionist on one database. Nothing is re-typed, nothing is lost, and
-      nothing leaves the clinic.</p>
+      <p>An AI front desk that answers and books on every platform your
+      patients use — WhatsApp, Instagram, Messenger, Telegram, your site —
+      day and night. Booking, dossiers, skin mapping, billing and analytics
+      on one database that never leaves your clinic.</p>
       <div class="hero-ctas">
         <button class="btn btn-primary btn-lg" data-cal-link="eisen0x/15min">Book a 15-minute demo</button>
         <a class="btn btn-ghost btn-lg" href="#video">Watch the 80-second tour</a>
       </div>
       <div class="trust">
         <span><b>48 hours</b> free MVP</span>
-        <span>15-minute slots</span>
+        <span>in production at Widamine, Casablanca</span>
         <span>local AI, your keys</span>
       </div>
     </div>
@@ -241,9 +285,9 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
       chance to lose it.</p>
     </div>
     <div class="pains">
-      <div class="pain"><span class="mono">double bookings</span>
-        <h3>The calendar lies</h3>
-        <p>Two tools, two truths: slots booked on the site are invisible to the desk.</p>
+      <div class="pain"><span class="mono">lost in scroll</span>
+        <h3>DMs at midnight</h3>
+        <p>Requests arrive on WhatsApp, Instagram, everywhere — and get answered if someone remembers.</p>
       </div>
       <div class="pain"><span class="mono">lost follow-ups</span>
         <h3>Nobody reminds</h3>
@@ -261,14 +305,60 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
   </div>
 </section>
 
+<section class="dark" id="frontdesk">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">The AI front desk · every channel, one brain</p>
+      <h2>Your patients message you everywhere. It answers everywhere.</h2>
+      <p class="sub">Not a chat bubble on one website. One AI, running locally in your clinic,
+      connected to every channel your patients already use — answering in
+      seconds, around the clock, in your clinic's voice.</p>
+    </div>
+    <div class="chan-row">
+      <span class="chan">WhatsApp</span>
+      <span class="chan">Instagram</span>
+      <span class="chan">Messenger</span>
+      <span class="chan">Telegram</span>
+      <span class="chan">web chat</span>
+      <span class="chan"><em>+ every platform you answer on today</em></span>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="mono">01</span>
+        <h3>Answers in seconds</h3>
+        <p>Questions on services, prices and availability — at 23:40 on a Sunday, on any platform.</p>
+      </div>
+      <div class="flow-step">
+        <span class="mono">02</span>
+        <h3>Captures the patient</h3>
+        <p>Name, phone and channel land straight in a dossier. No copy-paste, nothing lost.</p>
+      </div>
+      <div class="flow-step">
+        <span class="mono">03</span>
+        <h3>Books the slot</h3>
+        <p>Writes into the live calendar with real availability. Double bookings are impossible by construction.</p>
+      </div>
+      <div class="flow-step">
+        <span class="mono">04</span>
+        <h3>Hands off with context</h3>
+        <p>When a human is needed, your team picks up the conversation already knowing everything.</p>
+      </div>
+    </div>
+    <p class="engine-line">Underneath, the <b>notification engine</b> sends booking confirmations,
+    reminders and status changes by e-mail and on every connected channel,
+    automatically. <b>The front desk stops being a copy-paste machine.</b></p>
+  </div>
+</section>
+
 <section id="modules">
   <div class="wrap">
     <div class="sec-head">
       <p class="mono">The system · six modules, one database</p>
       <h2>Six modules. One database.</h2>
       <p class="sub">Everything the clinic does lives once and works everywhere: what the
-      patient books on the site is what the doctor sees in the dossier, what the
-      desk bills, what the AI receptionist answers.</p>
+      patient books on any channel is what the doctor sees in the dossier, what the
+      desk bills, what the AI answers. Not a template we resell — each build is
+      shaped around your services, your practitioners, your rooms.</p>
     </div>
     <div class="mods">
       <div class="mod">
@@ -282,8 +372,8 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
         <div class="mono"><span>B/02</span><em>core</em></div>
         <h3>Patient dossiers</h3>
         <p>One file per patient: history, treatments, zones, products and follow-up
-        registry, linked to every appointment. Doctors see their own calendar;
-        admin sees the whole floor.</p>
+        registry, linked to every appointment and every conversation. Doctors see
+        their own calendar; admin sees the whole clinic.</p>
       </div>
       <div class="mod mod-wide">
         <div>
@@ -303,18 +393,44 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
       </div>
       <div class="mod">
         <div class="mono"><span>B/05</span><em>ai</em></div>
-        <h3>AI receptionist</h3>
-        <p>Answers patient questions on your site, captures contact details, and
-        hands the conversation to WhatsApp with full context. Every conversation
-        stored, searchable per patient. Local, 24/7.</p>
+        <h3>AI front desk</h3>
+        <p>One local AI on every platform — WhatsApp, Instagram, Messenger,
+        Telegram, your site. Answers, captures, books, and hands off to your team
+        with full context. Every conversation stored, searchable per patient.</p>
       </div>
       <div class="mod">
         <div class="mono"><span>B/06</span><em>core</em></div>
         <h3>Synthesis + analytics</h3>
         <p>The dashboard the clinic actually runs on: revenue deltas, top
-        treatments, occupancy, follow-ups due. Role-scoped per person.</p>
+        treatments, occupancy, follow-ups due — role-scoped per person.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">The proof · production, not a pitch deck</p>
+      <h2>Built for a real clinic. Not a demo.</h2>
+      <p class="sub">The flagship build of this system is <b>Widamine</b>, a full aesthetic
+      center in Casablanca: public site, back-office and API in production, the
+      clinic's real catalogue loaded, its team working in it daily. These numbers
+      are from the live system.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>74</b><span>treatment motifs in the clinical registry, derma and aesthetic</span></div>
+      <div class="stat"><b>51</b><span>motifs bookable online with practitioners assigned</span></div>
+      <div class="stat"><b>10</b><span>rooms and equipment tracked with auto-assignment</span></div>
+      <div class="stat"><b>15<small>min</small></b><span>slot granularity across the whole booking grid</span></div>
+    </div>
+    <blockquote class="quote">&ldquo;Most of our work and hustle is now just getting
+    the work done — everything else is on the system.&rdquo;</blockquote>
+    <p class="quote-attr">The operational reality we build for</p>
+    <p class="sub" style="margin-top:24px;max-width:680px">Booking flows tested end-to-end with real
+    notifications, invoice printing verified in A4, patient cartography used in
+    consultation, role-scoped dashboards for admin, doctors and secretaries.
+    Behind this system: <b>waivy — 130+ clients, websites, MVPs, automation.</b></p>
   </div>
 </section>
 
@@ -322,22 +438,25 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
   <div class="wrap">
     <div class="sec-head">
       <p class="mono">The privacy · consultation data is sacred</p>
-      <h2>Your data never leaves the clinic.</h2>
-      <p class="sub">No cloud silo, no third-party processor, no analytics on your patients.
-      The AI runs local. The keys are yours.</p>
+      <h2>100% local AI. Your data stays yours.</h2>
+      <p class="sub">The AI layer that powers the front desk and the follow-up engine runs
+      locally, on your infrastructure, inside your clinic's walls. Patient data is
+      not shipped to a third-party AI cloud, not used to train anyone's model, and
+      not visible to anyone outside your team. For a medical-aesthetic practice
+      this is not a feature — it is the precondition.</p>
     </div>
-    <div class="pains">
+    <div class="pains pains-3">
       <div class="pain"><span class="mono">local</span>
         <h3>Runs inside your walls</h3>
-        <p>The whole system and its AI receptionist run on your own machine, not a distant cloud.</p>
+        <p>100% local inference. The intelligence comes to the data, not the other way around.</p>
       </div>
       <div class="pain"><span class="mono">your keys</span>
-        <h3>Your encryption, your control</h3>
-        <p>Access is role-scoped and revocable. When you switch us off, you keep everything.</p>
+        <h3>Confidential by design</h3>
+        <p>Encrypted transport everywhere, role-based access on every screen, per-action audit trails.</p>
       </div>
       <div class="pain"><span class="mono">no leakage</span>
         <h3>Nothing is resold</h3>
-        <p>No patient profiles shipped to advertisers or model trainers. Consultation data stays a consultation.</p>
+        <p>No cloud training, no third-party processors, no analytics on your patients. When you switch us off, you keep everything.</p>
       </div>
     </div>
   </div>
@@ -346,26 +465,36 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
-      <p class="mono">How it works</p>
-      <h2>Live in 48 hours. Free to start.</h2>
+      <p class="mono">How we work</p>
+      <h2>Five steps. Visible at every one.</h2>
+      <p class="sub">No six-week discovery phase, no black box. The process is short and
+      concrete — you see the system grow, you can stop after any step, and what
+      exists so far is yours.</p>
     </div>
     <div class="steps">
       <div class="step">
-        <h3>The 15-minute demo</h3>
-        <p>Book a call, tell us how your clinic runs today. We map your treatments,
-        zones and pricing onto the system with you.</p>
+        <h3>The 15-minute call<span class="free">free</span></h3>
+        <p>We map your services, practitioners, rooms and current pain. You leave with a written scope.</p>
       </div>
       <div class="step">
-        <h3>The 48-hour MVP</h3>
-        <p>Your site and online booking go live two days later, free. Real slots,
-        real confirmations, your patients booking while you sleep.</p>
+        <h3>The 48-hour MVP<span class="free">free</span></h3>
+        <p>A working first version — real site, real booking flow, real data model — handed to you to try. No commitment.</p>
       </div>
       <div class="step">
-        <h3>Running the clinic</h3>
-        <p>Dossiers, cartography, billing and the AI receptionist come online as
-        you adopt them. One database, zero re-entry.</p>
+        <h3>Rollout + migration</h3>
+        <p>Catalogue, prices, practitioners and patient files loaded; branding applied to the letter. Live on your domain.</p>
+      </div>
+      <div class="step">
+        <h3>Training + handover</h3>
+        <p>A working session per role — admin, doctor, secretary — plus a written runbook. Yours to operate.</p>
+      </div>
+      <div class="step">
+        <h3>We run it with you</h3>
+        <p>Monitoring, backups, fixes and the next modules — the follow-up engine, new AI skills. One team, zero handoffs.</p>
       </div>
     </div>
+    <p class="step-line"><b>You can stop after any step.</b> The MVP and the scope
+    document are yours to keep either way — that is how we earn the rest.</p>
   </div>
 </section>
 
@@ -375,8 +504,9 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
       <div>
         <p class="mono">The offer</p>
         <h2>48 hours, free.</h2>
-        <p>A working booking site for your clinic, live in two days, at no cost.
-        Keep it even if you never buy the rest of the system.</p>
+        <p>A 15-minute call, then a working first version of your clinic's system
+        in your hands two days later — built free, no commitment. If it is not
+        for you, the MVP and the scope document are still yours to keep.</p>
       </div>
       <div>
         <button class="btn btn-ink btn-lg" data-cal-link="eisen0x/15min">Start with the free MVP</button>
@@ -400,23 +530,31 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
       </details>
       <details>
         <summary><span class="mono">02</span>Where does our data actually live?</summary>
-        <p>Inside the clinic. The system and its AI receptionist run locally on
-        your own machine; nothing is stored on our servers and no third party
-        processes your patients' data.</p>
+        <p>Inside the clinic. The system and its AI run locally on your own
+        machine; nothing is stored on our servers and no third party processes
+        your patients' data.</p>
       </details>
       <details>
-        <summary><span class="mono">03</span>We already live in WhatsApp. Does that break?</summary>
-        <p>No. The AI receptionist answers on your site, captures the patient's
-        details, and hands the conversation to WhatsApp with full context, so
-        your patients keep the channel they already use.</p>
+        <summary><span class="mono">03</span>We already live in DMs — WhatsApp, Instagram, everywhere. Does that break?</summary>
+        <p>No — that is where the AI front desk lives. It answers on every
+        platform your patients message you on, books them into the calendar, and
+        hands the conversation to your team with full context when a human is
+        needed. Your patients keep the channels they already use.</p>
       </details>
       <details>
-        <summary><span class="mono">04</span>Can our existing bookings and files move in?</summary>
+        <summary><span class="mono">04</span>Is this a template other clinics get?</summary>
+        <p>No. The engine is shared, the system is not: each build is shaped
+        around your services, your practitioners, your rooms and your way of
+        working. Widamine's build carries Widamine's catalogue — yours will
+        carry yours.</p>
+      </details>
+      <details>
+        <summary><span class="mono">05</span>Can our existing bookings and files move in?</summary>
         <p>Bring your spreadsheet and your patient files to the demo. We will show
         you exactly how they are imported before you commit to anything.</p>
       </details>
       <details>
-        <summary><span class="mono">05</span>What does it cost after the free MVP?</summary>
+        <summary><span class="mono">06</span>What does it cost after the free MVP?</summary>
         <p>Pricing depends on the size of the clinic and which modules you adopt.
         You get a concrete number on the demo call, in writing, before any
         commitment.</p>
@@ -426,23 +564,21 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
 </section>
 
 <section id="book" style="background:var(--sheet)">
-  <div class="wrap book-grid">
-    <div>
+  <div class="wrap">
+    <div class="book-head">
       <p class="mono">Book a demo</p>
       <h2>Pick a 15-minute slot.</h2>
       <p class="sub" style="margin-top:14px">Tell us how your clinic runs today. You leave
-      the call knowing exactly what goes live in 48 hours. Times are shown in
-      your timezone; the calendar is live.</p>
+      the call with a written scope, and within 48 hours a working first version.
+      Times are shown in your timezone; the calendar is live.</p>
       <p class="book-note">Prefer email? <a href="mailto:hello@waivy.dev">hello@waivy.dev</a></p>
     </div>
-    <div>
-      <div class="cal-frame">
-        <iframe src="https://cal.com/eisen0x/15min" title="Book a 15-minute demo"
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-      <p class="book-note">Or open the calendar directly:
-      <a href="https://cal.com/eisen0x/15min" target="_blank" rel="noopener">cal.com/eisen0x/15min</a></p>
+    <div class="cal-frame">
+      <iframe src="https://cal.com/eisen0x/15min?embed=true&layout=month_view"
+        title="Book a 15-minute demo" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
+    <p class="book-note">Or open the calendar directly:
+    <a href="https://cal.com/eisen0x/15min" target="_blank" rel="noopener">cal.com/eisen0x/15min</a></p>
   </div>
 </section>
 
@@ -455,14 +591,13 @@ Cal("init", "origin", {origin: "https://aesthetic.waivy.dev"});
 </svg>waivy</a>
     <a href="mailto:hello@waivy.dev">hello@waivy.dev</a>
     <a href="waivy-aesthetic-playbook.pdf">The playbook (PDF)</a>
-    <span class="fine">© 2026 waivy · aesthetic clinics</span>
+    <span class="fine">© 2026 waivy · 130+ clients · websites · MVPs · automation</span>
   </div>
 </footer>
 
 <script>
 (function(){
-  // reveal on scroll
-  var els = document.querySelectorAll('.sec-head, .mod, .step, .pain, .offer-box, .book-grid, .vid-card, .faq details');
+  var els = document.querySelectorAll('.sec-head, .mod, .step, .pain, .flow-step, .chan, .stat, .offer-box, .book-grid, .vid-card, .quote, .faq details');
   els.forEach(function(e){ e.classList.add('rv'); });
   var io = new IntersectionObserver(function(es){
     es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('rv-in'); io.unobserve(en.target); } });

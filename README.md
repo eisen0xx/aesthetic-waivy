@@ -1,92 +1,87 @@
-# aesthetic.waivy.dev — the Aesthetic Clinic OS subsite
+# waivy/aesthetic — the Aesthetic Clinic OS landing
 
-A focused, single-page subsite of [waivy.dev](https://waivy.dev) targeting
-the aesthetic-clinic industry: the all-in-one clinic system (site, booking,
-patient dossiers, skin cartography, billing, AI receptionist), the
-local-AI privacy doctrine, the Widamine case study, an 80-second explainer
-video, a downloadable playbook PDF and a live Cal.com booking flow for the
-**15-minute free call → 48-hour free MVP** offer.
+**Live: <https://aesthetic.waivy.dev>** — the single-page conversion site for the
+aesthetic-clinic vertical of waivy (`software, shipped` — 130+ clients,
+websites, MVPs, automation).
 
-## Contents
+## The offer
+
+A 15-minute call, then a **48-hour free MVP**: a working first version of the
+clinic's system — real site, real booking flow, real data model — handed over
+free, no commitment. If the clinic walks away, the MVP and the scope document
+are theirs to keep.
+
+## What the system is
+
+One operating system for the whole clinic — six modules, one database,
+zero re-entry:
+
+- **Site + online booking** — live 15-minute slot grid, real availability,
+  double bookings impossible by construction, automatic confirmations/reminders.
+- **Patient dossiers** — one file per patient linked to every appointment and
+  conversation; role-scoped views for doctors and admins.
+- **Skin cartography** — visual zone mapping per patient, click-through from
+  the dossier.
+- **Billing + invoices** — payment states, one-click printable A4 invoices,
+  paid/pending/late filters.
+- **AI front desk** — one local AI on every platform patients message on
+  (WhatsApp, Instagram, Messenger, Telegram, web chat): answers in seconds,
+  captures the patient, books the slot, hands off to humans with full context.
+- **Synthesis + analytics** — revenue deltas, top treatments, occupancy,
+  follow-ups due.
+
+Flagship production build: **Widamine**, a full aesthetic center in Casablanca —
+74 treatment motifs in the clinical registry, 51 bookable online, 10 rooms
+auto-assigned, 15-minute grid granularity.
+
+**Privacy doctrine:** 100% local AI — the intelligence runs inside the clinic's
+walls; no third-party AI cloud, no model training on patient data, encrypted
+transport, role-based access, per-action audit trails.
+
+## The site (this repo)
+
+A single self-contained HTML page (~30 KB, inline CSS/JS, no framework, no
+build step). Sections: hero + 80-second tour, the fragmentation problem, the
+omnichannel AI front desk, six modules, the Widamine production proof, local-AI
+privacy, the five-step process, the offer, FAQ, and a live Cal.com booking
+section.
 
 | File | What |
 | --- | --- |
-| `index.html` | The whole site — single self-contained page (inline CSS/JS, responsive, no third-party JS) |
-| `waivy-aesthetic-explainer.mp4` | 80s explainer video (narrated) |
+| `index.html` | The whole site — responsive from 375px up |
+| `waivy-aesthetic-explainer.mp4` | 80-second narrated tour |
 | `explainer-poster.jpg` | Video poster frame |
-| `waivy-aesthetic-playbook.pdf` | The downloadable playbook (modules, steps of work, case study, offer) |
+| `waivy-aesthetic-playbook.pdf` | The full playbook (modules, process, case study, offer) |
+| `skin-map.webp` | Engraved skin-cartography artwork |
+| `icon-waivy.svg` | Favicon / logo mark |
 | `deploy/deploy-aesthetic.py` | One-command deploy (Vercel + Cloudflare DNS) |
 
 ## Design
 
-Waivy's own poster language: paper `#f3f3f1`, ink `#0d1c38`, matte red
-`#b03a30` (the studio accent), Helvetica stack, section labels
-`SEC.01 … SEC.06`, grain overlay. Responsive from 375px up; verified with
-a headless browser (no horizontal overflow at 375px / 1280px, zero page
-errors, video + calendar + PDF link all loading).
+Waivy's brand, untouched: paper `#f3f3f1`, ink `#0d1c38`, matte red `#b03a30`
+accent, Helvetica stack for text, ui-monospace for labels. SEO head: title
+"Waivy | Aesthetic Clinic Management Software", meta description, canonical,
+Open Graph / Twitter cards, SVG favicon.
 
 ## Booking
 
-The calendar is a **direct iframe** to `cal.com/eisen0x/15min` (the
-public, free, 15-minute event type) and the CTAs link straight to it —
-no embed SDK, nothing to break. `hello@waivy.dev` is the fallback.
+The booking section embeds `cal.com/eisen0x/15min` as a full-width
+(1072px / 900px) iframe — the complete month view fits with nothing cut off;
+every CTA also opens the Cal.com popup via the official embed.js loader.
+Fallback: `hello@waivy.dev`.
 
 ## Run locally
-
-Open `index.html` in a browser (assets are relative), or:
 
 ```bash
 python3 -m http.server 8080   # from this directory
 ```
 
-## Deploy — LIVE at https://aesthetic.waivy.dev
-
-Deployed 2026-12-03: Vercel project `waivy-aesthetic` (production,
-verified domain, SSL) + Cloudflare grey-cloud CNAME. Redeploy any time:
+## Deploy
 
 ```bash
 cd deploy
-VERCEL_TOKEN=<token> CF_TOKEN=<token> python3 deploy-aesthetic.py
+VERCEL_TOKEN=<token> CF_TOKEN=<cloudflare-token> python3 deploy-aesthetic.py
 ```
 
-Notes from the live deploy:
-- files upload in **two phases** (POST /v2/files with `x-vercel-digest`
-  sha1, then a deployment referencing the SHAs) — the base64-inlined
-  single body hits Vercel's 10 MB request limit with the 8.8 MB video.
-- the `cfk_…` Cloudflare token is dead (API rejects it in every form,
-  error 9109); the working Bearer token lives in
-  `alaeen/alae-outreach/scripts/repo/secrets/cloudflare_api.key`.
-- deployment URLs on `*.vercel.app` redirect to team SSO — the custom
-  domain serves publicly (same behavior as waivy.dev itself).
-
-What it does: creates/reuses the Vercel project `waivy-aesthetic`,
-uploads the static site as a production deployment, attaches
-`aesthetic.waivy.dev`, and creates the Cloudflare CNAME
-`aesthetic → cname.vercel-dns.com` **DNS-only (grey cloud)** — Vercel must
-terminate TLS itself or the site returns HTTP 451 (the orange-cloud trap,
-documented in waivy-portfolio's DEPLOY.md).
-
-Token scopes needed:
-- Vercel token: deployments + domains for the team
-- Cloudflare token: `Zone → DNS → Edit` + `Zone → Zone → Read` on
-  `waivy.dev`
-
-
-## v4 — conversion landing (2026-12-03)
-
-The waivy-clone sections are gone; only the brand palette
-(#b03a30 / #f3f3f1 / #0d1c38) and the font stacks remain. New page is a
-single 22 KB hand-written HTML file (`scripts/aesthetic/build-landing.py`)
-with no Tailwind lift: sticky nav, hero + 80s tour video, problem, six
-modules (wide cartography card keeps the engraved asset), local-data
-security, 48-hour offer, FAQ, and a working Cal.com booking section.
-
-- **Booking fixed**: the old iframe pointed at a `/embed` URL without
-  Cal.com's embed.js, so it rendered blank. Now: raw `cal.com/eisen0x/15min`
-  inline iframe (verified rendering) + the official embed.js loader, so
-  every CTA opens the booking popup. Both verified in-browser on live.
-- **SEO**: title "Waivy | Aesthetic Clinic Management Software" (44 chars,
-  no em dash), 164-char description, canonical, og/twitter cards with
-  absolute image URL, svg favicon.
-- **Assets**: only files the page references are shipped; each verified
-  200 on live.
+Rebuild the page after edits with
+`python3 scripts/aesthetic/build-landing.py` (source of truth for `index.html`).
