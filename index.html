@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>waivy — the Aesthetic Clinic OS</title>
+<meta name="description" content="The all-in-one operating system for aesthetic clinics: site, booking, patient files, billing, skin cartography and a local-AI receptionist. 15-minute call, 48-hour free MVP.">
+<meta property="og:title" content="waivy — the Aesthetic Clinic OS">
+<meta property="og:description" content="One system for the whole clinic. Local AI, 100% private. 15-min call, 48h MVP free.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23b03a30'/%3E%3C/svg%3E">
+<style>
+:root {
+  --paper: #f3f3f1;
+  --sheet: #f9f9f7;
+  --ink: #0d1c38;
+  --red: #b03a30;
+  --red-soft: #e0897f;
+  --muted: #5c6472;
+  --line: #d8d8d3;
+  --font: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font); line-height: 1.62; font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+/* paper grain */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none;
+  opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap { max-width: 1080px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 64px); }
+a { color: var(--red); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- nav ---------- */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(243,243,241,.92); backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--line);
+}
+nav .row { display: flex; align-items: center; gap: 16px; padding-block: 14px; }
+.brand { font-weight: 700; font-size: 19px; letter-spacing: -0.3px; color: var(--ink); }
+.brand span { color: var(--red); }
+.brand small { font-weight: 400; color: var(--muted); font-size: 12px; letter-spacing: 2px; margin-left: 10px; text-transform: uppercase; }
+nav .spacer { flex: 1; }
+.btn {
+  display: inline-block; background: var(--red); color: var(--paper);
+  font-weight: 700; font-size: 15px; padding: 12px 22px; border-radius: 40px;
+  border: none; cursor: pointer; letter-spacing: .2px;
+  box-shadow: 4px 5px 0 rgba(13,28,56,.12); transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover { transform: translate(-1px,-2px); box-shadow: 6px 8px 0 rgba(13,28,56,.14); text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); box-shadow: none; }
+nav .btn { padding: 9px 18px; font-size: 13.5px; }
+
+/* ---------- hero ---------- */
+.hero { padding-block: clamp(56px, 9vw, 110px) clamp(40px, 6vw, 70px); }
+.kicker { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.kicker b { color: var(--red); }
+.kicker-line { width: 90px; height: 4px; background: var(--red); margin-top: 12px; }
+h1 {
+  font-size: clamp(2.6rem, 7.2vw, 5.1rem); line-height: 1.02;
+  letter-spacing: -1.5px; font-weight: 700; margin: 22px 0 0 0;
+}
+h1 .accent { color: var(--red); }
+.hero .sub { font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 640px; margin-top: 22px; color: #333c4f; }
+.hero .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; align-items: center; }
+.hero .cta-note { font-size: 13.5px; color: var(--muted); width: 100%; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 38px; padding-top: 22px; border-top: 1.5px solid var(--line); }
+.facts div { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.facts b { color: var(--red); }
+
+/* ---------- sections ---------- */
+section { padding-block: clamp(44px, 7vw, 84px); }
+.sec-tag { font-size: 12.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--red); font-weight: 700; }
+h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.1; letter-spacing: -0.8px; margin: 8px 0 12px 0; }
+.divider { width: 56px; height: 3px; background: var(--ink); margin-bottom: 22px; }
+p.lead { max-width: 720px; font-size: clamp(1rem, 1.6vw, 1.13rem); color: #333c4f; }
+p.lead b { color: var(--red); }
+
+/* video */
+.video-box {
+  margin-top: 34px; background: var(--ink); border-radius: 10px;
+  padding: clamp(8px, 1.5vw, 16px);
+  box-shadow: 10px 12px 0 rgba(13,28,56,.12);
+}
+.video-box video { display: block; width: 100%; height: auto; border-radius: 6px; }
+.video-note { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+/* cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 30px; }
+.card {
+  background: var(--sheet); border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 22px 22px 18px 22px; position: relative;
+  box-shadow: 5px 6px 0 rgba(13,28,56,.06);
+}
+.card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--red); border-radius: 6px 6px 0 0; }
+.card h3 { font-size: 18px; margin: 6px 0 8px 0; letter-spacing: -0.2px; }
+.card p { font-size: 14px; line-height: 1.58; color: #333c4f; margin: 0; }
+
+/* privacy */
+.privacy { background: var(--ink); color: var(--paper); }
+.privacy .sec-tag { color: var(--red-soft); }
+.privacy h2 { color: var(--paper); }
+.privacy .divider { background: var(--red); }
+.privacy p.lead { color: rgba(243,243,241,.82); }
+.privacy .big {
+  font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; letter-spacing: -1px;
+  color: var(--paper); margin: 26px 0 10px 0;
+}
+.privacy .big span { color: var(--red-soft); }
+.privacy .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.privacy .chip {
+  border: 1.5px solid rgba(243,243,241,.5); border-radius: 30px; padding: 8px 18px;
+  font-size: 13px; font-weight: 700; letter-spacing: .4px;
+}
+.privacy .chip.solid { background: var(--red); border-color: var(--red); }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px,100%), 1fr)); gap: 14px; margin-top: 30px; }
+.stat { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 8px; padding: 20px; box-shadow: 5px 6px 0 rgba(13,28,56,.06); }
+.stat .n { font-size: clamp(2.4rem, 5vw, 3.2rem); font-weight: 700; color: var(--red); line-height: 1; letter-spacing: -1px; }
+.stat .n small { font-size: 1rem; color: var(--ink); }
+.stat .l { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+.quote {
+  border-left: 5px solid var(--red); background: var(--sheet); padding: 20px 24px;
+  margin-top: 26px; font-size: 1.1rem; font-weight: 500; border-radius: 0 8px 8px 0;
+  max-width: 720px;
+}
+.quote .who { font-size: 13px; color: var(--muted); margin-top: 8px; font-weight: 400; }
+
+/* steps */
+.steps { margin-top: 26px; max-width: 780px; }
+.step { display: flex; gap: 20px; align-items: flex-start; padding-block: 20px; border-bottom: 1.5px solid var(--line); }
+.step:last-child { border-bottom: none; }
+.step .num {
+  flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--red); color: var(--paper); font-size: 22px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 3px 4px 0 rgba(13,28,56,.15);
+}
+.step .s-title { font-size: 18.5px; font-weight: 700; margin-bottom: 5px; }
+.step .s-title .tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-left: 10px; }
+.step p { font-size: 14.5px; color: #333c4f; margin: 0; max-width: 640px; }
+
+/* offer */
+.offer-band { background: var(--red); color: var(--paper); }
+.offer-band .sec-tag { color: rgba(243,243,241,.75); }
+.offer-band h2 { color: var(--paper); }
+.offer-band .divider { background: var(--paper); }
+.offer-band p.lead { color: rgba(243,243,241,.9); }
+.offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px,100%), 1fr)); gap: 14px; margin-top: 30px; }
+.offer-item { border: 1.5px solid rgba(243,243,241,.4); border-radius: 8px; padding: 18px 20px; }
+.offer-item .t { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+.offer-item .d { font-size: 13.5px; line-height: 1.55; opacity: .92; }
+.cal-inline {
+  margin-top: 36px; background: var(--paper); color: var(--ink);
+  border-radius: 10px; padding: clamp(10px, 2vw, 18px);
+  box-shadow: 8px 10px 0 rgba(13,28,56,.15); min-height: 560px;
+}
+.cal-inline .cal-head { display: flex; align-items: center; gap: 10px; padding: 6px 8px 12px 8px; }
+.cal-inline .cal-head .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
+.cal-inline .cal-head .t { font-weight: 700; font-size: 15px; }
+.cal-inline .cal-head .s { font-size: 12.5px; color: var(--muted); }
+.cal-inline .cal-alt { padding: 10px 8px 2px 8px; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 640px) { .cal-inline iframe { height: 560px; } }
+
+/* download doc */
+.doc {
+  margin-top: 40px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+  background: var(--sheet); border: 1.5px solid var(--line); border-radius: 10px;
+  padding: clamp(22px, 3.5vw, 36px);
+  box-shadow: 6px 8px 0 rgba(13,28,56,.07);
+}
+.doc .pdf-icon {
+  flex: 0 0 auto; width: 54px; height: 70px; background: var(--ink); border-radius: 6px;
+  position: relative; box-shadow: 4px 5px 0 rgba(13,28,56,.14);
+}
+.doc .pdf-icon::after {
+  content: "PDF"; position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; color: var(--paper); font-size: 13px; font-weight: 700; letter-spacing: 1px;
+}
+.doc .doc-body { flex: 1 1 320px; min-width: 240px; }
+.doc .doc-body h3 { margin: 0 0 6px 0; font-size: 20px; letter-spacing: -0.3px; }
+.doc .doc-body p { margin: 0; font-size: 14.5px; color: #333c4f; max-width: 560px; }
+
+/* footer */
+footer { background: var(--ink); color: var(--paper); padding-block: clamp(44px, 7vw, 80px); }
+footer .big { font-size: clamp(1.9rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -1px; line-height: 1.1; }
+footer .big span { color: var(--red-soft); }
+footer .bar { width: 84px; height: 5px; background: var(--red); margin: 22px 0; }
+footer .cols { display: flex; flex-wrap: wrap; gap: 28px 60px; margin-top: 30px; }
+footer .col { font-size: 14.5px; line-height: 2; }
+footer .col .h { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(243,243,241,.55); margin-bottom: 6px; }
+footer a { color: var(--paper); }
+footer a:hover { color: var(--red-soft); }
+footer .base {
+  display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(243,243,241,.2);
+  font-size: 12.5px; color: rgba(243,243,241,.55);
+}
+
+@media (max-width: 640px) {
+  nav .btn.nav-cta { display: none; }
+  .step { gap: 14px; }
+  .step .num { width: 42px; height: 42px; font-size: 18px; }
+  .hero .cta-row .btn { width: 100%; text-align: center; }
+  .cal-inline { min-height: 520px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+/* subtle reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap row">
+    <a class="brand" href="#top">waivy<span>.</span><small>aesthetic</small></a>
+    <div class="spacer"></div>
+    <a class="btn nav-cta" href="https://cal.com/eisen0x/15min" target="_blank" rel="noopener">Book the 15-min call</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker"><b>waivy</b> / aesthetic clinics</div>
+    <div class="kicker-line"></div>
+    <h1>Everything runs.<br><span class="accent">You do the work.</span></h1>
+    <p class="sub">We build the all-in-one operating system for aesthetic
+    clinics — site, online booking, patient files, skin cartography, billing
+    and a local-AI receptionist. One system. One team. Zero handoffs.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://cal.com/eisen0x/15min" target="_blank" rel="noopener">Book the 15-minute call — free</a>
+      <a class="btn ghost" href="#video">Watch how it works · 80s</a>
+      <span class="cta-note">15-minute call · 48-hour MVP built free · no commitment</span>
+    </div>
+    <div class="facts">
+      <div><b>130+</b> clients shipped</div>
+      <div>one system</div>
+      <div>local AI</div>
+      <div>48h MVP</div>
+    </div>
+  </div>
+</header>
+
+<section id="video">
+  <div class="wrap">
+    <div class="sec-tag">SEC.01 / the film</div>
+    <h2>How we scale a clinic.</h2>
+    <div class="divider"></div>
+    <p class="lead">Eighty seconds: the fragmentation problem, the one system
+    that replaces it, the local-AI privacy doctrine, and the 48-hour free MVP
+    — exactly what you get on the call.</p>
+    <div class="video-box">
+      <video controls playsinline preload="metadata" poster="explainer-poster.jpg">
+        <source src="waivy-aesthetic-explainer.mp4" type="video/mp4">
+        Your browser does not support embedded video — download it
+        <a href="waivy-aesthetic-explainer.mp4">here</a>.
+      </video>
+    </div>
+    <div class="video-note">
+      <span>aesthetic clinics · 80s · sound on</span>
+      <span>waivy — software, shipped</span>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wrap">
+    <div class="sec-tag">SEC.02 / the system</div>
+    <h2>One system. Everything in it.</h2>
+    <div class="divider"></div>
+    <p class="lead">Not a template we resell — each build is shaped around
+    your services, your practitioners, your rooms. Six modules, one database,
+    <b>zero re-entry</b>. Your front desk stops being a copy-paste machine.</p>
+    <div class="grid">
+      <div class="card reveal">
+        <h3>Site + online booking</h3>
+        <p>Live booking flow with a 15-minute slot grid showing real
+        availability. Taken slots grey out; double bookings are impossible
+        by construction. Confirmations and reminders go out on their own.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Patient dossiers</h3>
+        <p>One file per patient — history, treatments, zones, products and
+        follow-up registry, linked to every appointment. Doctors see their
+        own calendar; admins see the whole clinic.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Skin cartography</h3>
+        <p>Visual mapping per patient: zones and anatomy anchors,
+        drag-rotatable, click-through from the dossier — track what was
+        treated where, and when it is due again.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Billing + invoices</h3>
+        <p>KPI cards with payment states, one-click printable A4 invoices,
+        and filters for paid / pending / late — no end-of-month archaeology.</p>
+      </div>
+      <div class="card reveal">
+        <h3>AI receptionist</h3>
+        <p>Answers patient questions on your site, captures contact details,
+        and hands the conversation to WhatsApp with full context. Every
+        conversation stored, visible in the back-office.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Synthesis + analytics</h3>
+        <p>The dashboard the clinic actually runs on: revenue deltas, top
+        treatments, occupancy, follow-ups due — role-scoped per person.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <div class="sec-tag">SEC.03 / local AI, real privacy</div>
+    <h2>Your data never leaves the clinic.</h2>
+    <div class="divider"></div>
+    <p class="lead">The AI layer runs locally, inside your walls. Patient
+    data is not shipped to a third-party AI cloud, not used to train
+    anyone's model, and not visible to anyone outside your team.</p>
+    <div class="big">100% <span>local AI.</span></div>
+    <p class="lead">Consultation notes, treatment photos, balances and
+    identities are exactly the data that must never leak. The intelligence
+    comes to the data — not the other way around. Encrypted transport,
+    role-based access on every screen, per-action audit trails.</p>
+    <div class="chips">
+      <div class="chip solid">100% local inference</div>
+      <div class="chip">no cloud training</div>
+      <div class="chip">confidential by design</div>
+      <div class="chip">you hold the keys</div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="sec-tag">SEC.04 / proof</div>
+    <h2>Built for a real clinic. Not a demo.</h2>
+    <div class="divider"></div>
+    <p class="lead">The flagship build is <b>Widamine</b>, a full aesthetic
+    center in Casablanca — public site, back-office and API in production,
+    with the clinic's real catalogue loaded and the team working in it
+    daily. These numbers are from the live system.</p>
+    <div class="stats">
+      <div class="stat reveal"><div class="n">74</div><div class="l">treatment motifs in the clinical registry</div></div>
+      <div class="stat reveal"><div class="n">51</div><div class="l">motifs bookable online with practitioners assigned</div></div>
+      <div class="stat reveal"><div class="n">10</div><div class="l">rooms + equipment tracked, auto-assigned</div></div>
+      <div class="stat reveal"><div class="n">15<small>min</small></div><div class="l">slot granularity across the whole grid</div></div>
+    </div>
+    <div class="quote">
+      "Most of our clients' work and hustle is now just getting the work
+      done — everything else runs itself."
+      <div class="who">— the operational reality we build for</div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <div class="sec-tag">SEC.05 / steps of work</div>
+    <h2>How we work, exactly.</h2>
+    <div class="divider"></div>
+    <p class="lead">Short, concrete, visible at every step. You can stop
+    after any of them — and what exists so far is yours.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <div>
+          <div class="s-title">The 15-minute call <span class="tag">free</span></div>
+          <p>A focused call, not a sales meeting: we map your services,
+          practitioners, rooms and pain. You leave with a written scope.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="num">2</div>
+        <div>
+          <div class="s-title">The 48-hour MVP <span class="tag">free</span></div>
+          <p>A working first version — real site, real booking flow, real
+          data model — handed to you to try. Free, no commitment.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="num">3</div>
+        <div>
+          <div class="s-title">Rollout + migration</div>
+          <p>Catalogue, prices, practitioners and patient files loaded;
+          branding to the letter; live on your domain with your team's accounts.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="num">4</div>
+        <div>
+          <div class="s-title">Training + handover</div>
+          <p>A working session per role plus a written runbook. Documented,
+          yours to operate — we stay one message away.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="num">5</div>
+        <div>
+          <div class="s-title">We run it with you</div>
+          <p>Monitoring, backups, fixes and the next modules. One team,
+          zero handoffs — that is how we scale it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="doc reveal">
+      <div class="pdf-icon"></div>
+      <div class="doc-body">
+        <h3>The full breakdown, in writing.</h3>
+        <p>Every module, the local-AI privacy doctrine, the Widamine case
+        numbers and the five steps of work — as a PDF you can share with
+        your team or your partner.</p>
+      </div>
+      <a class="btn" href="waivy-aesthetic-playbook.pdf" download>Download the playbook (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<section class="offer-band" id="book">
+  <div class="wrap">
+    <div class="sec-tag">SEC.06 / the offer</div>
+    <h2>Book a 15-minute call.<br>Walk away with a free 48-hour MVP.</h2>
+    <div class="divider"></div>
+    <p class="lead">The call is free and the MVP is free. We scope your
+    clinic live — and within 48 hours you have a working first version in
+    your hands, before you have paid or committed to anything.</p>
+    <div class="offer-grid">
+      <div class="offer-item"><div class="t">15-minute call</div><div class="d">Video, calendar in, no forms. We map your clinic and give you the scope in writing.</div></div>
+      <div class="offer-item"><div class="t">48-hour MVP</div><div class="d">Built and delivered free of charge — try it with your own services before deciding anything.</div></div>
+      <div class="offer-item"><div class="t">48-hour follow-up</div><div class="d">We review the MVP together, adjust, and you decide if we roll it out.</div></div>
+      <div class="offer-item"><div class="t">Local AI, your keys</div><div class="d">100% private from day one — your patient data never leaves the clinic.</div></div>
+    </div>
+    <div class="cal-inline">
+      <div class="cal-head">
+        <div class="dot"></div>
+        <div class="t">Pick a slot — the calendar is live</div>
+        <div class="s">15 min · free · Africa/Casablanca &amp; your timezone</div>
+      </div>
+      <iframe id="my-cal-inline" src="https://cal.com/eisen0x/15min/embed?layout=month_view&embedType=inline&embed=true"
+        style="width:100%; height:640px; border:0; border-radius:6px; display:block;"
+        title="Book the 15-minute call — live calendar" loading="lazy"></iframe>
+      <div class="cal-alt">Calendar not loading? <a href="https://cal.com/eisen0x/15min" target="_blank" rel="noopener">open it in a new tab</a>.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Everything runs.<br><span>You do the work.</span></div>
+    <div class="bar"></div>
+    <div class="cols">
+      <div class="col">
+        <div class="h">Book</div>
+        <a href="https://cal.com/eisen0x/15min" target="_blank" rel="noopener">cal.com/eisen0x/15min</a><br>
+        <a href="mailto:hello@waivy.dev">hello@waivy.dev</a>
+      </div>
+      <div class="col">
+        <div class="h">Write</div>
+        <a href="mailto:hello@waivy.dev">hello@waivy.dev</a>
+      </div>
+      <div class="col">
+        <div class="h">Studio</div>
+        <a href="https://waivy.dev" target="_blank" rel="noopener">waivy.dev</a><br>
+        130+ clients · websites · MVPs · automation
+      </div>
+    </div>
+    <div class="base">
+      <span>waivy — software, shipped</span>
+      <span>aesthetic.waivy.dev · a waivy subsite · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* subtle section reveals */
+(function () {
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
