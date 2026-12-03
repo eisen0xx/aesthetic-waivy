@@ -70,3 +70,23 @@ Token scopes needed:
 - Vercel token: deployments + domains for the team
 - Cloudflare token: `Zone → DNS → Edit` + `Zone → Zone → Read` on
   `waivy.dev`
+
+
+## v4 — conversion landing (2026-12-03)
+
+The waivy-clone sections are gone; only the brand palette
+(#b03a30 / #f3f3f1 / #0d1c38) and the font stacks remain. New page is a
+single 22 KB hand-written HTML file (`scripts/aesthetic/build-landing.py`)
+with no Tailwind lift: sticky nav, hero + 80s tour video, problem, six
+modules (wide cartography card keeps the engraved asset), local-data
+security, 48-hour offer, FAQ, and a working Cal.com booking section.
+
+- **Booking fixed**: the old iframe pointed at a `/embed` URL without
+  Cal.com's embed.js, so it rendered blank. Now: raw `cal.com/eisen0x/15min`
+  inline iframe (verified rendering) + the official embed.js loader, so
+  every CTA opens the booking popup. Both verified in-browser on live.
+- **SEO**: title "Waivy | Aesthetic Clinic Management Software" (44 chars,
+  no em dash), 164-char description, canonical, og/twitter cards with
+  absolute image URL, svg favicon.
+- **Assets**: only files the page references are shipped; each verified
+  200 on live.
