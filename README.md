@@ -38,51 +38,27 @@ auto-assigned, 15-minute grid granularity.
 walls; no third-party AI cloud, no model training on patient data, encrypted
 transport, role-based access, per-action audit trails.
 
-## The site (this repo) — built as a closing funnel
+## The site (this repo) — v7, the premium funnel
 
-A single self-contained HTML page (~30 KB, inline CSS/JS, no framework, no
-build step). Funnel order — each section is a funnel stage with one takeaway:
+A single self-contained HTML page (inline CSS/JS, no framework, no build
+step). Serif display typography, mark-only brand (the real waivy W-wave
+mark, no wordmark), zero em/en dashes, and the 70-second real-platform film
+(`waivy-aesthetic-explainer.mp4`, ElevenLabs v3 narration with feeling
+tags) in the hero.
 
-1. **Hook** — "The AI front desk that books patients while you sleep" + the 80-second tour
-2. **The profit ladder** — what the clinic profits from, ranked biggest first: DM revenue recovery (AI that books, not chats) → no-show killer (60/30/15/7d + 24h reminders) → repeat-visit engine (auto-planned cures) → cash speed (A4 invoices, collection states) → consultation depth (cartography that sells the plan) → owner's cockpit
-3. **Proof** — Widamine in production: 74 motifs / 51 bookable / 10 rooms / 15-min grid + a live screenshot of the production booking flow (`wid-booking.jpg`) + the team quote
+Funnel order — each section is a funnel stage with one takeaway:
+
+1. **Hook** — "The AI front desk that books patients while you sleep" + the 70s film cut from real production screens
+2. **The profit ladder** — what the clinic profits from, ranked biggest first: DM revenue recovery (AI that books, not chats) → no-show killer (60/30/15/7d + 24h reminders) → repeat-visit engine → cash speed (A4 invoices, collection states) → consultation depth (cartography) → owner's cockpit
+3. **Proof** — real admin-portal screenshots from the live Widamine platform (synthesis cockpit featured, inbox/calendar/cartography/billing gallery, patient names protected) + 74/51/10/15-min stats
 4. **The machine** — six modules, one database, zero re-entry
 5. **Privacy** — 100% local AI, audit trails
-6. **Risk reversal** — 48-hour free MVP, yours to keep either way + 3-step start strip
-7. **Close** — full-width Cal.com booking (nothing cut off)
+6. **Risk reversal** — 48-hour free MVP, yours to keep either way + 3-step strip
+7. **Close** — full-width Cal.com booking (900px embed, nothing cut off)
 
-Logo: the real waivy.dev mark (the W that ends in a wave), inline SVG in nav
-and footer; favicon `icon-waivy.svg` (same mark in the red tile).
-
-| File | What |
-| --- | --- |
-| `index.html` | The whole site — responsive from 375px up |
-| `waivy-aesthetic-explainer.mp4` | 80-second narrated tour |
-| `explainer-poster.jpg` | Video poster frame |
-| `waivy-aesthetic-playbook.pdf` | The full playbook (modules, process, case study, offer) |
-| `skin-map.webp` | Engraved skin-cartography artwork |
-| `icon-waivy.svg` | Favicon / logo mark |
-| `deploy/deploy-aesthetic.py` | One-command deploy (Vercel + Cloudflare DNS) |
-
-## Design
-
-Waivy's brand, untouched: paper `#f3f3f1`, ink `#0d1c38`, matte red `#b03a30`
-accent, Helvetica stack for text, ui-monospace for labels. SEO head: title
-"Waivy | Aesthetic Clinic Management Software", meta description, canonical,
-Open Graph / Twitter cards, SVG favicon.
-
-## Booking
-
-The booking section embeds `cal.com/eisen0x/15min` as a full-width
-(1072px / 900px) iframe — the complete month view fits with nothing cut off;
-every CTA also opens the Cal.com popup via the official embed.js loader.
-Fallback: `hello@waivy.dev`.
-
-## Run locally
-
-```bash
-python3 -m http.server 8080   # from this directory
-```
+`waivy-aesthetic-playbook.pdf` is the matching 10-page playbook (Template 01
+cover, ReportLab body, profit ladder section, same screenshots, ink back
+cover). `shot-*.jpg` and `wid-booking.jpg` are the production screenshots.
 
 ## Deploy
 
